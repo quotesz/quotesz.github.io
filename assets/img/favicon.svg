@@ -6,6 +6,6 @@
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <text x="256" y="338" font-family="Arial, Helvetica, sans-serif" font-size="236" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-8">KB</text>
-  <rect x="140" y="384" width="232" height="22" rx="11" fill="#9fd0ff"/>
+  <path d="M176 156 L80 256 L176 356 M336 156 L432 256 L336 356" fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292 128 L220 384" fill="none" stroke="#9fd0ff" stroke-width="44" stroke-linecap="round"/>
 </svg>
