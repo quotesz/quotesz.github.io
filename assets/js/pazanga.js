@@ -10,7 +10,7 @@
 
   if (!document.getElementById("pazanga")) return;
 
-  // ---------- Duomenys ----------
+  // [LD12-2] ---------- Duomenys ----------
 
   // Trys galimos būsenos
   const BUSENOS = ["Planuojama", "Mokomasi", "Atlikta"];
@@ -26,7 +26,7 @@
     { pavadinimas: "Responsive dizainas", busena: "Planuojama", xp: 50 },
   ];
 
-  // Pasiekimai (papildoma užduotis)
+  // [LD12-P2] Pasiekimai (papildoma užduotis)
   const PASIEKIMAI = [
     { pavadinimas: "Įgūdžių atradėjas", aprasymas: "Atlikite bent 1 įgūdį",  ikona: "bi-compass" },
     { pavadinimas: "Įgūdžių meistras",  aprasymas: "Atlikite bent 4 įgūdžius", ikona: "bi-award" },
@@ -40,7 +40,7 @@
 
 
   // ==========================================================
-  // 1 funkcija. Įgūdžių kortelių atvaizdavimas (Kanban lenta)
+  // [LD12-2] 1 funkcija. Įgūdžių kortelių atvaizdavimas (Kanban lenta)
   // ==========================================================
   function rodytiKorteles() {
     // išvalome visus tris stulpelius
@@ -87,7 +87,7 @@
   }
 
   // ==========================================================
-  // 2 funkcija. Būsenos keitimas
+  // [LD12-3] 2 funkcija. Būsenos keitimas
   // ==========================================================
   function pakeistiBusena(indeksas, naujaBusena) {
     igudziai[indeksas].busena = naujaBusena;
@@ -96,7 +96,7 @@
   }
 
   // ==========================================================
-  // 3 funkcija. Bendras XP (skaičiuojami tik „Atlikta" įgūdžiai)
+  // [LD12-3] 3 funkcija. Bendras XP (skaičiuojami tik „Atlikta" įgūdžiai)
   // ==========================================================
   function skaiciuotiXP() {
     let suma = 0;
@@ -109,7 +109,7 @@
   }
 
   // ==========================================================
-  // 4 funkcija. Lygis ir rangas pagal XP (lentelė iš užduoties)
+  // [LD12-4] 4 funkcija. Lygis ir rangas pagal XP (lentelė iš užduoties)
   //   1: 0–49  Pradedantysis   2: 50–149 Praktikantas
   //   3: 150–299 Specialistas  4: ≥300   Profesionalas
   // ==========================================================
@@ -126,7 +126,7 @@
   }
 
   // ==========================================================
-  // 5 funkcija. Progreso informacija ir progreso juosta
+  // [LD12-5] 5 funkcija. Progreso informacija ir progreso juosta
   // ==========================================================
   function atnaujintiProgresa(xp, info) {
     document.getElementById("xp-viso").textContent = xp;
@@ -152,7 +152,7 @@
   }
 
   // ==========================================================
-  // 6 funkcija. Statistika
+  // [LD12-6] 6 funkcija. Statistika
   // ==========================================================
   function atnaujintiStatistika() {
     const viso = igudziai.length;
@@ -167,7 +167,7 @@
   }
 
   // ==========================================================
-  // 7 funkcija. Vartotojo ikonėlė pagal lygį (if / else)
+  // [LD12-7] 7 funkcija. Vartotojo ikonėlė pagal lygį (if / else)
   // ==========================================================
   function atnaujintiIkonele(lygis) {
     const ikonele = document.getElementById("vartotojo-ikonele");
@@ -193,7 +193,7 @@
   }
 
   // ==========================================================
-  // 8 funkcija (papildoma). Pasiekimai
+  // [LD12-P2] 8 funkcija (papildoma). Pasiekimai
   // ==========================================================
   function atnaujintiPasiekimus(atlikta, lygis) {
     const salygos = [
@@ -234,7 +234,7 @@
   }
 
   // ==========================================================
-  // 9–10 funkcijos (papildoma). Local Storage
+  // [LD12-P1] 9–10 funkcijos (papildoma). Local Storage
   // ==========================================================
   function issaugotiIgudzius() {
     localStorage.setItem(SAUGYKLOS_RAKTAS, JSON.stringify(igudziai));
@@ -267,7 +267,7 @@
   }
 
   // ==========================================================
-  // Pagrindinė funkcija: atnaujina visą modulį
+  // [LD12-8] Pagrindinė funkcija: atnaujina visą modulį
   // ==========================================================
   function atnaujintiModuli() {
     const xp = skaiciuotiXP();

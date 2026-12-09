@@ -8,6 +8,8 @@
   Paieška (Cmd+Shift+F visame projekte):
     [LD9-   – 9 LD  (CSS stiliai)
     [LD10-  – 10 LD (CSS animacijos)
+    [LD11-  – 11 LD (forma, taip pat custom.js)
+    [LD12-  – 12 LD (pažangos modulis, taip pat pazanga.js)
     P1, P2  – papildomos užduotys
 ==============================================================*/
 
@@ -660,7 +662,7 @@ a:active {
   11 LD. JAVASCRIPT FORMOS – formos išvaizda
 ==============================================================*/
 
-/* forma – vientisas blokas */
+/* [LD11-3] forma – vientisas blokas */
 .cv-form {
   background: #ffffff;
   border: 1px solid #e0e7ff;
@@ -687,7 +689,7 @@ a:active {
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
 }
 
-/* klaida: raudonas rėmelis + tekstas po lauku */
+/* [LD11-P2] klaida: raudonas rėmelis + tekstas po lauku */
 .cv-form .form-control.is-invalid {
   border-color: #dc2626;
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
@@ -708,7 +710,7 @@ a:active {
   border-top: 1px solid #e0e7ff;
 }
 
-/* slankikliai ir jų reikšmė */
+/* [LD11-3] slankikliai ir jų reikšmė */
 .cv-form .form-range {
   accent-color: var(--accent-color);
 }
@@ -725,7 +727,7 @@ a:active {
   text-align: center;
 }
 
-/* mygtukai */
+/* [LD11-6] mygtukai (ir :disabled) */
 .cv-form-buttons {
   display: flex;
   justify-content: center;
@@ -753,7 +755,7 @@ a:active {
   background: var(--accent-color);
 }
 
-/* rezultatų blokas po forma */
+/* [LD11-4] rezultatų blokas po forma */
 .cv-results {
   margin-top: 20px;
   padding: 22px 26px;
@@ -787,7 +789,7 @@ a:active {
   12 LD. ĮGŪDŽIŲ PAŽANGOS MODULIS
 ==============================================================*/
 
-/* vartotojo kortelė */
+/* [LD12-4] vartotojo kortelė */
 .cv-profile {
   height: 100%;
   text-align: center;
@@ -825,7 +827,7 @@ a:active {
   color: var(--heading-color);
 }
 
-/* progreso juosta */
+/* [LD12-5] progreso juosta */
 .cv-progress {
   height: 16px;
   margin: 14px 0 8px;
@@ -847,7 +849,7 @@ a:active {
   margin: 0;
 }
 
-/* statistika */
+/* [LD12-6] statistika */
 .cv-stat {
   height: 100%;
   text-align: center;
@@ -875,7 +877,7 @@ a:active {
   margin: 22px 0 12px;
 }
 
-/* pasiekimai: neatrakinti – pilki, atrakinti – auksiniai */
+/* [LD12-P2] pasiekimai: neatrakinti – pilki, atrakinti – auksiniai */
 .cv-achievement {
   height: 100%;
   text-align: center;
@@ -940,7 +942,7 @@ a:active {
   color: #ffffff;
 }
 
-/* Kanban stulpeliai */
+/* [LD12-2] Kanban stulpeliai */
 .cv-column {
   height: 100%;
   min-height: 220px;
@@ -959,7 +961,7 @@ a:active {
 .cv-column-mokomasi { border-top-color: #f59e0b; }
 .cv-column-atlikta  { border-top-color: #16a34a; }
 
-/* įgūdžio kortelė */
+/* [LD12-2] įgūdžio kortelė */
 .cv-skill-card {
   display: grid;
   grid-template-columns: 1fr auto;

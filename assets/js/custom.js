@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  // ---------- Formos elementai ----------
+  // [LD11-2] ---------- Formos elementai ----------
   const forma = document.getElementById("contact-form");
   if (!forma) return;
 
@@ -33,7 +33,7 @@
   // laukai, kuriuos vartotojas jau lietė (klaidas rodome tik jiems)
   const paliesti = new Set();
 
-  // ---------- Taisyklės (reguliarios išraiškos) ----------
+  // [LD11-P1] ---------- Taisyklės (reguliarios išraiškos) ----------
   const tikRaides = /^\p{L}+(-\p{L}+)*$/u;              // tik raidės (leidžiamas brūkšnelis: Ona-Marija)
   // El. paštas: prieš @ tik raidės, skaičiai ir . _ - (pradžioje ir gale – raidė ar skaičius),
   // po @ – domenas su tašku, pvz. gmail.com
@@ -41,7 +41,7 @@
   const elPastoFormatas = /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
   const telefonoFormatas = /^\+370 6\d{2} \d{5}$/;        // +370 6xx xxxxx
 
-  // ---------- 1. Vieno lauko patikrinimas ----------
+  // [LD11-P1] ---------- 1. Vieno lauko patikrinimas ----------
   // Grąžina klaidos tekstą arba tuščią eilutę, jei klaidos nėra.
   function tikrintiLauka(laukas) {
     const reiksme = laukas.value.trim();
@@ -77,7 +77,7 @@
     }
   }
 
-  // ---------- 2. Klaidos parodymas po lauku ----------
+  // [LD11-P2] ---------- 2. Klaidos parodymas po lauku ----------
   function rodytiKlaida(laukas, klaida) {
     const klaidosVieta = document.getElementById(laukas.id + "-klaida");
     const rodyti = paliesti.has(laukas.id) && klaida !== "";
@@ -86,7 +86,7 @@
     klaidosVieta.textContent = rodyti ? klaida : ""; // tekstas po lauku
   }
 
-  // ---------- 3. Mygtuko „Siųsti" būsena ----------
+  // [LD11-6] ---------- 3. Mygtuko „Siųsti" būsena ----------
   // Mygtukas aktyvus tik tada, kai visi privalomi laukai užpildyti
   // ir nė viename lauke nėra klaidos.
   function atnaujintiMygtuka() {
@@ -103,7 +103,7 @@
     return viskasGerai;
   }
 
-  // ---------- 4. Telefono formatavimas realiu laiku ----------
+  // [LD11-P3] ---------- 4. Telefono formatavimas realiu laiku ----------
   // Paliekame tik skaitmenis, o „+370", tarpus pridedame patys.
   function formatuotiTelefona(tekstas) {
     let skaitmenys = tekstas.replace(/\D/g, "");          // tik skaitmenys
@@ -121,7 +121,7 @@
     return "+370 " + skaitmenys.slice(0, 3) + " " + skaitmenys.slice(3);
   }
 
-  // ---------- 5. Formos duomenų surinkimas į objektą ----------
+  // [LD11-4] ---------- 5. Formos duomenų surinkimas į objektą ----------
   function surinktiDuomenis() {
     return {
       vardas: laukai.vardas.value.trim(),
@@ -135,13 +135,13 @@
     };
   }
 
-  // ---------- 6. Vidurkio skaičiavimas ----------
+  // [LD11-5] ---------- 6. Vidurkio skaičiavimas ----------
   function skaiciuotiVidurki(duomenys) {
     const suma = duomenys.vertinimas1 + duomenys.vertinimas2 + duomenys.vertinimas3;
     return (suma / 3).toFixed(1);
   }
 
-  // ---------- 7. Rezultatų parodymas po forma ----------
+  // [LD11-4] ---------- 7. Rezultatų parodymas po forma ----------
   // Naudojame textContent, kad įvestas tekstas nebūtų vykdomas kaip HTML.
   function pridetiEilute(pavadinimas, reiksme, nuoroda) {
     const eilute = document.createElement("p");
@@ -187,7 +187,7 @@
 
   // ---------- Įvykiai ----------
 
-  // Rašant į bet kurį lauką – tikriname iš karto (realiu laiku)
+  // [LD11-P1] Rašant į bet kurį lauką – tikriname iš karto (realiu laiku)
   Object.values(laukai).forEach(function (laukas) {
     laukas.addEventListener("input", function () {
       if (laukas.id === "telefonas") {
@@ -203,7 +203,7 @@
     });
   });
 
-  // Slankikliai: rodome pasirinktą skaičių šalia
+  // [LD11-2] Slankikliai: rodome pasirinktą skaičių šalia
   vertinimai.forEach(function (slankiklis) {
     slankiklis.addEventListener("input", function () {
       document.getElementById(slankiklis.id + "-reiksme").textContent = slankiklis.value;
@@ -212,7 +212,7 @@
     });
   });
 
-  // Paspaudus „Siųsti"
+  // [LD11-4] Paspaudus „Siųsti"
   forma.addEventListener("submit", function (ivykis) {
     ivykis.preventDefault();                       // a) puslapis neperkraunamas
 
@@ -224,7 +224,7 @@
     rodytiRezultatus(duomenys);                    // d) ir 5) rodome puslapyje
   });
 
-  // Paspaudus „Išvalyti" – forma grįžta į pradinę būseną be perkrovimo
+  // [LD11-P4] Paspaudus „Išvalyti" – forma grįžta į pradinę būseną be perkrovimo
   isvalytiMygtukas.addEventListener("click", function () {
     forma.reset();                                 // visi laukai tušti, slankikliai = 5
     paliesti.clear();                              // klaidų neberodome

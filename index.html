@@ -29,7 +29,7 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- [LD9-1] Mano stiliai (9–12 LD): po main.css, kad perrašytų šablono stilius -->
+  <!-- [LD9-1] Mano stiliai: po main.css, kad perrašytų šablono stilius -->
   <link href="assets/css/custom.css" rel="stylesheet">
 
   <!-- =======================================================
@@ -52,6 +52,7 @@
         <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Pagrindinis</span></a></li>
         <li><a href="#about"><i class="bi bi-person navicon"></i><span>Apie</span></a></li>
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Patirtis</span></a></li>
+        <!-- [LD12-1] naujas meniu punktas -->
         <li><a href="#pazanga"><i class="bi bi-trophy navicon"></i><span>Pažanga</span></a></li>
         <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Atlikti darbai</span></a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Paslaugos</span></a></li>
@@ -293,7 +294,7 @@
 
     </section><!-- /Resume Section -->
 
-    <!-- 12 LD: Įgūdžių pažangos modulis (logika – assets/js/pazanga.js) -->
+    <!-- [LD12-1] 12 LD: Įgūdžių pažangos modulis (logika – assets/js/pazanga.js) -->
     <section id="pazanga" class="pazanga section light-background">
 
       <div class="container section-title" data-aos="fade-up">
@@ -305,7 +306,7 @@
 
         <div class="row gy-4">
 
-          <!-- Vartotojo kortelė: ikonėlė, lygis, rangas, XP ir progreso juosta -->
+          <!-- [LD12-4] Vartotojo kortelė: ikonėlė, lygis, rangas, XP ir progreso juosta -->
           <div class="col-lg-4">
             <div class="cv-profile">
               <img id="vartotojo-ikonele" src="assets/img/avatarai/lygis1.svg" width="160" height="160" alt="Vartotojo ikonėlė">
@@ -319,7 +320,7 @@
             </div>
           </div>
 
-          <!-- Statistika ir pasiekimai -->
+          <!-- [LD12-6] Statistika ir pasiekimai -->
           <div class="col-lg-8">
             <div class="row g-3">
               <div class="col-4">
@@ -339,7 +340,7 @@
 
         </div>
 
-        <!-- Kanban lenta: kortelės sugeneruojamos su JavaScript -->
+        <!-- [LD12-2] Kanban lenta: kortelės sugeneruojamos su JavaScript -->
         <div class="row gy-4 mt-2">
           <div class="col-lg-4">
             <div class="cv-column cv-column-planuojama">
@@ -629,7 +630,7 @@
 
           </div>
 
-          <!-- 11 LD: kontaktų forma (logika – assets/js/custom.js) -->
+          <!-- [LD11-2] 11 LD: kontaktų forma (logika – assets/js/custom.js) -->
           <div class="col-lg-8">
             <form id="contact-form" class="cv-form" novalidate>
               <div class="row gy-3">
@@ -697,7 +698,7 @@
               </div>
             </form>
 
-            <!-- Čia JavaScript parodo formos duomenis ir vidurkį -->
+            <!-- [LD11-4] Čia JavaScript parodo formos duomenis ir vidurkį -->
             <div id="formos-rezultatai" class="cv-results" hidden></div>
           </div><!-- End Contact Form -->
 
@@ -756,10 +757,10 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <!-- 11 LD: mano JavaScript (kontaktų forma) -->
+  <!-- [LD11-1] 11 LD: mano JavaScript (kontaktų forma) -->
   <script src="assets/js/custom.js"></script>
 
-  <!-- 12 LD: įgūdžių pažangos modulis -->
+  <!-- [LD12-1] 12 LD: įgūdžių pažangos modulis -->
   <script src="assets/js/pazanga.js"></script>
 
 </body>
