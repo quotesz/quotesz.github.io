@@ -35,7 +35,10 @@
 
   // ---------- Taisyklės (reguliarios išraiškos) ----------
   const tikRaides = /^\p{L}+(-\p{L}+)*$/u;              // tik raidės (leidžiamas brūkšnelis: Ona-Marija)
-  const elPastoFormatas = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;  // kazkas@kazkas.lt
+  // El. paštas: prieš @ tik raidės, skaičiai ir . _ - (pradžioje ir gale – raidė ar skaičius),
+  // po @ – domenas su tašku, pvz. gmail.com
+  const elPastoPriesEta = /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/;
+  const elPastoFormatas = /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
   const telefonoFormatas = /^\+370 6\d{2} \d{5}$/;        // +370 6xx xxxxx
 
   // ---------- 1. Vieno lauko patikrinimas ----------
@@ -60,8 +63,13 @@
         return tikRaides.test(reiksme) ? "" : "Vardą gali sudaryti tik raidės.";
       case "pavarde":
         return tikRaides.test(reiksme) ? "" : "Pavardę gali sudaryti tik raidės.";
-      case "elPastas":
+      case "elPastas": {
+        const priesEta = reiksme.split("@")[0];
+        if (!elPastoPriesEta.test(priesEta) || priesEta.includes("..")) {
+          return "Prieš @ galima rašyti tik raides, skaičius ir ženklus . _ -";
+        }
         return elPastoFormatas.test(reiksme) ? "" : "Neteisingas el. pašto formatas (pvz. vardenis@pastas.lt).";
+      }
       case "telefonas":
         return telefonoFormatas.test(reiksme) ? "" : "Numeris turi būti formatu +370 6xx xxxxx.";
       default:
