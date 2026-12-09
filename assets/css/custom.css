@@ -1,9 +1,14 @@
-/* Šriftai: Montserrat antraštėms, Nunito tekstui (9 LD, 2a) */
+/* [LD9-2] Šriftai: Montserrat antraštėms, Nunito tekstui (9 LD, 2a) */
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap");
 
 /*==============================================================
   custom.css – mano stiliai. Nuskaitomas PO main.css,
   todėl čia aprašytos taisyklės perrašo šablono stilius.
+
+  Paieška (Cmd+Shift+F visame projekte):
+    [LD9-   – 9 LD  (CSS stiliai)
+    [LD10-  – 10 LD (CSS animacijos)
+    P1, P2  – papildomos užduotys
 ==============================================================*/
 
 
@@ -11,7 +16,7 @@
   9 LD. CSS STILIŲ KŪRIMAS IR NAUDOJIMAS
 ==============================================================*/
 
-/* ---------- Spalvos ir šriftai (kintamieji) ---------- */
+/* [LD9-1] ---------- Spalvos ir šriftai (kintamieji) ---------- */
 :root {
   --default-font: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --heading-font: "Montserrat", "Segoe UI", Arial, sans-serif;
@@ -29,7 +34,7 @@
   --background-color: #f5f7ff;
 }
 
-/* ---------- 2. Typography ---------- */
+/* [LD9-2] ---------- 2. Typography ---------- */
 
 /* a) šriftų šeima visai svetainei */
 body {
@@ -104,7 +109,7 @@ p {
 
 /* ---------- 3. Komponentai ---------- */
 
-/* b) nuorodos */
+/* [LD9-3] b) nuorodos */
 a {
   color: var(--accent-color);
   font-weight: 600;
@@ -129,7 +134,7 @@ a:active {
   text-decoration: none;
 }
 
-/* a) mygtukai: formos mygtukai ir portfolio filtrai */
+/* [LD9-3] a) mygtukai: formos mygtukai ir portfolio filtrai */
 .contact form button {
   font-family: var(--heading-font);
   font-weight: 700;
@@ -181,7 +186,7 @@ a:active {
   background: var(--accent-color);
 }
 
-/* ---------- 4. Išdėstymas: margin ir padding ---------- */
+/* [LD9-4] ---------- 4. Išdėstymas: margin ir padding ---------- */
 
 /* a) tarpai skiltyse Apie, Patirtis, Atlikti darbai */
 #about,
@@ -213,7 +218,7 @@ a:active {
   margin-bottom: 10px;
 }
 
-/* b) turinio blokai: kraštinės, užapvalinimai, šešėliai */
+/* [LD9-4] b) turinio blokai: kraštinės, užapvalinimai, šešėliai */
 .about .content {
   background: #ffffff;
   border: 1px solid #e0e7ff;
@@ -269,9 +274,9 @@ a:active {
   margin-top: 18px;
 }
 
-/* ---------- 5. Du pasirinkti komponentai ---------- */
+/* [LD9-5] ---------- 5. Du pasirinkti komponentai ---------- */
 
-/* Komponentas 1: navigacijos juosta */
+/* [LD9-5] Komponentas 1: navigacijos juosta */
 .navmenu ul {
   background: #ffffff;
   border: 1px solid #e0e7ff;
@@ -300,7 +305,7 @@ a:active {
   color: #ffffff;
 }
 
-/* Komponentas 2: mygtukas „į viršų" */
+/* [LD9-5] Komponentas 2: mygtukas „į viršų" */
 .scroll-top {
   width: 52px;
   height: 52px;
@@ -319,7 +324,7 @@ a:active {
   color: #ffffff;
 }
 
-/* ---------- 6. Kontrastas ---------- */
+/* [LD9-6] ---------- 6. Kontrastas ---------- */
 /* Tekstas #334155 ant baltos: 10,4:1; antraštės #1e1b4b: 16:1;
    baltas tekstas ant #4f46e5: 6,3:1 (WCAG AA reikalauja 4,5:1). */
 .portfolio .portfolio-item .portfolio-info {
@@ -327,7 +332,7 @@ a:active {
 }
 
 
-/* ---------- 9 LD papildoma: sąrašai ---------- */
+/* [LD9-P1] ---------- 9 LD papildoma: sąrašai ---------- */
 
 /* nenumeruotas sąrašas: savas žymeklis per ::before */
 .services ul {
@@ -411,7 +416,7 @@ a:active {
   text-align: center;
 }
 
-/* ---------- 9 LD papildoma: lentelė ---------- */
+/* [LD9-P2] ---------- 9 LD papildoma: lentelė ---------- */
 .services table {
   border-collapse: separate;
   border-spacing: 0;
@@ -460,9 +465,9 @@ a:active {
   10 LD. GRAFIKOS OBJEKTŲ PROGRAMAVIMAS (ANIMACIJOS)
 ==============================================================*/
 
-/* ---------- 1. Dvi naujos @keyframes animacijos ---------- */
+/* [LD10-1] ---------- 1. Dvi naujos @keyframes animacijos ---------- */
 
-/* Animacija 1: socialinių tinklų ikonėlių „mojavimas".
+/* [LD10-1] Animacija 1: socialinių tinklų ikonėlių „mojavimas".
    5 būsenos (0%, 15%, 30%, 45%, 100%), keičiamos 2 savybės:
    transform ir color. */
 @keyframes cv-wiggle {
@@ -482,7 +487,7 @@ a:active {
   animation-delay: 0.4s;
 }
 
-/* Animacija 2: vardo spalvų perėjimas (gradientas juda per tekstą) */
+/* [LD10-1] Animacija 2: vardo spalvų perėjimas (gradientas juda per tekstą) */
 @keyframes cv-shine {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
@@ -498,7 +503,7 @@ a:active {
   animation: cv-shine 8s ease-in-out infinite;
 }
 
-/* ---------- 2. Krovimo indikatorius „Paslaugų" skiltyje ---------- */
+/* [LD10-2] ---------- 2. Krovimo indikatorius „Paslaugų" skiltyje ---------- */
 /* Trys pulsuojantys taškai (angl. Pulsing Dots), tik CSS. */
 @keyframes cv-dots {
   0%, 80%, 100% { transform: scale(0.4); opacity: 0.3; }
@@ -523,7 +528,7 @@ a:active {
 .cv-loader span:nth-child(2) { animation-delay: 0.2s; }
 .cv-loader span:nth-child(3) { animation-delay: 0.4s; }
 
-/* ---------- 3. Animuoti ::before ir ::after prie skilčių antraščių ---------- */
+/* [LD10-3] ---------- 3. Animuoti ::before ir ::after prie skilčių antraščių ---------- */
 /* ::after – gradientinė linija po antrašte, kuri „kvėpuoja" (plotis).
    ::before – rombas, kuris slenka linija pirmyn ir atgal.
    Jokių papildomų HTML elementų, viskas CSS faile. */
@@ -557,7 +562,7 @@ a:active {
   animation: cv-slide 4s ease-in-out infinite;
 }
 
-/* ---------- 4. Animacijos neuždengia turinio ---------- */
+/* [LD10-4] ---------- 4. Animacijos neuždengia turinio ---------- */
 /* Žmonėms, kurie sistemoje išjungė judesį, animacijas sustabdome. */
 @media (prefers-reduced-motion: reduce) {
   .hero .social-links a,
@@ -571,7 +576,7 @@ a:active {
   }
 }
 
-/* ---------- 10 LD papildoma 1: animuotas gradientinis fonas „Paslaugose" ---------- */
+/* [LD10-P1] ---------- 10 LD papildoma 1: animuotas gradientinis fonas „Paslaugose" ---------- */
 @keyframes cv-gradient {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
@@ -584,7 +589,7 @@ a:active {
   animation: cv-gradient 14s ease infinite;
 }
 
-/* ---------- 10 LD papildoma 2: CSS figūros „Apie" skiltyje ---------- */
+/* [LD10-P2] ---------- 10 LD papildoma 2: CSS figūros „Apie" skiltyje ---------- */
 #about {
   position: relative;
 }
