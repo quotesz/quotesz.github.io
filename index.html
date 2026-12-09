@@ -52,6 +52,7 @@
         <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Pagrindinis</span></a></li>
         <li><a href="#about"><i class="bi bi-person navicon"></i><span>Apie</span></a></li>
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Patirtis</span></a></li>
+        <li><a href="#pazanga"><i class="bi bi-trophy navicon"></i><span>Pažanga</span></a></li>
         <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Atlikti darbai</span></a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Paslaugos</span></a></li>
         <li><a href="#contact"><i class="bi bi-envelope navicon"></i><span>Kontaktai</span></a></li>
@@ -291,6 +292,78 @@
       </div>
 
     </section><!-- /Resume Section -->
+
+    <!-- 12 LD: Įgūdžių pažangos modulis (logika – assets/js/pazanga.js) -->
+    <section id="pazanga" class="pazanga section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Pažanga</h2>
+        <p>Mano įgūdžių progreso lenta: pakeiskite įgūdžio būseną ir stebėkite, kaip auga lygis</p>
+      </div>
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <!-- Vartotojo kortelė: ikonėlė, lygis, rangas, XP ir progreso juosta -->
+          <div class="col-lg-4">
+            <div class="cv-profile">
+              <img id="vartotojo-ikonele" src="assets/img/avatarai/lygis1.svg" width="160" height="160" alt="Vartotojo ikonėlė">
+              <h3 id="vartotojo-rangas">Pradedantysis</h3>
+              <p class="cv-profile-level">Lygis <strong id="vartotojo-lygis">1</strong></p>
+              <p class="cv-profile-xp"><strong id="xp-viso">0</strong> XP</p>
+              <div class="cv-progress" role="progressbar" aria-label="Progresas iki kito lygio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progreso-juosta">
+                <div class="cv-progress-fill" id="progreso-uzpildas"></div>
+              </div>
+              <p class="cv-progress-text" id="progreso-tekstas"></p>
+            </div>
+          </div>
+
+          <!-- Statistika ir pasiekimai -->
+          <div class="col-lg-8">
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="cv-stat"><span id="stat-viso">0</span><small>Įgūdžių iš viso</small></div>
+              </div>
+              <div class="col-4">
+                <div class="cv-stat"><span id="stat-atlikta">0</span><small>Atlikta</small></div>
+              </div>
+              <div class="col-4">
+                <div class="cv-stat"><span id="stat-procentas">0%</span><small>Atlikta procentais</small></div>
+              </div>
+            </div>
+
+            <h3 class="cv-module-subtitle">Pasiekimai</h3>
+            <div class="row g-3" id="pasiekimai"></div>
+          </div>
+
+        </div>
+
+        <!-- Kanban lenta: kortelės sugeneruojamos su JavaScript -->
+        <div class="row gy-4 mt-2">
+          <div class="col-lg-4">
+            <div class="cv-column cv-column-planuojama">
+              <h3>Planuojama</h3>
+              <div class="cv-column-cards" id="stulpelis-planuojama"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cv-column cv-column-mokomasi">
+              <h3>Mokomasi</h3>
+              <div class="cv-column-cards" id="stulpelis-mokomasi"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cv-column cv-column-atlikta">
+              <h3>Atlikta</h3>
+              <div class="cv-column-cards" id="stulpelis-atlikta"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Pažanga -->
 
     <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio section">
@@ -685,6 +758,9 @@
 
   <!-- 11 LD: mano JavaScript (kontaktų forma) -->
   <script src="assets/js/custom.js"></script>
+
+  <!-- 12 LD: įgūdžių pažangos modulis -->
+  <script src="assets/js/pazanga.js"></script>
 
 </body>
 

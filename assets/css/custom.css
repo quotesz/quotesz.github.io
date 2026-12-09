@@ -781,3 +781,217 @@ a:active {
   font-size: 1.15rem;
   color: var(--heading-color);
 }
+
+
+/*==============================================================
+  12 LD. ĮGŪDŽIŲ PAŽANGOS MODULIS
+==============================================================*/
+
+/* vartotojo kortelė */
+.cv-profile {
+  height: 100%;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 28px rgba(30, 27, 75, 0.08);
+}
+
+.cv-profile img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid #ffffff;
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.25);
+  margin-bottom: 14px;
+}
+
+.cv-profile h3 {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  margin-bottom: 4px;
+}
+
+.cv-profile-level,
+.cv-profile-xp {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.cv-profile-xp strong {
+  font-family: var(--heading-font);
+  font-size: 1.8rem;
+  color: var(--heading-color);
+}
+
+/* progreso juosta */
+.cv-progress {
+  height: 16px;
+  margin: 14px 0 8px;
+  background: #e0e7ff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.cv-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-2), #db2777);
+  transition: width 0.6s ease;
+}
+
+.cv-progress-text {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* statistika */
+.cv-stat {
+  height: 100%;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 16px;
+  padding: 16px 8px;
+}
+
+.cv-stat span {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.cv-stat small {
+  font-weight: 600;
+  color: #475569;
+}
+
+.cv-module-subtitle {
+  font-size: 1.2rem;
+  margin: 22px 0 12px;
+}
+
+/* pasiekimai: neatrakinti – pilki, atrakinti – auksiniai */
+.cv-achievement {
+  height: 100%;
+  text-align: center;
+  border-radius: 16px;
+  padding: 16px 12px;
+  transition: all 0.4s;
+}
+
+.cv-achievement i {
+  font-size: 2rem;
+}
+
+.cv-achievement h4 {
+  font-size: 1rem;
+  margin: 6px 0 4px;
+}
+
+.cv-achievement p {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.cv-achievement-state {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.cv-achievement.is-locked {
+  background: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.cv-achievement.is-locked i,
+.cv-achievement.is-locked h4 {
+  color: #64748b;
+}
+
+.cv-achievement.is-locked .cv-achievement-state {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.cv-achievement.is-unlocked {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 2px solid #f59e0b;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+}
+
+.cv-achievement.is-unlocked i {
+  color: #b45309;
+}
+
+.cv-achievement.is-unlocked .cv-achievement-state {
+  background: #b45309;
+  color: #ffffff;
+}
+
+/* Kanban stulpeliai */
+.cv-column {
+  height: 100%;
+  min-height: 220px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 18px;
+  border-top: 6px solid #94a3b8;
+  box-shadow: 0 10px 28px rgba(30, 27, 75, 0.08);
+}
+
+.cv-column h3 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.cv-column-mokomasi { border-top-color: #f59e0b; }
+.cv-column-atlikta  { border-top-color: #16a34a; }
+
+/* įgūdžio kortelė */
+.cv-skill-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 10px;
+  align-items: center;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border-left: 5px solid #94a3b8;
+  box-shadow: 0 3px 10px rgba(30, 27, 75, 0.06);
+}
+
+.cv-skill-card h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.cv-skill-card select {
+  grid-column: 1 / -1;
+  border-radius: 8px;
+}
+
+.cv-skill-xp {
+  font-family: var(--heading-font);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  background: #eef2ff;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.cv-skill-mokomasi { border-left-color: #f59e0b; background: #fffbeb; }
+.cv-skill-atlikta  { border-left-color: #16a34a; background: #f0fdf4; }
