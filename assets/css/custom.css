@@ -1,0 +1,456 @@
+/* Šriftai: Montserrat antraštėms, Nunito tekstui (9 LD, 2a) */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+/*==============================================================
+  custom.css – mano stiliai. Nuskaitomas PO main.css,
+  todėl čia aprašytos taisyklės perrašo šablono stilius.
+==============================================================*/
+
+
+/*==============================================================
+  9 LD. CSS STILIŲ KŪRIMAS IR NAUDOJIMAS
+==============================================================*/
+
+/* ---------- Spalvos ir šriftai (kintamieji) ---------- */
+:root {
+  --default-font: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --heading-font: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --nav-font: "Montserrat", "Segoe UI", Arial, sans-serif;
+
+  --default-color: #334155;   /* tekstas: tamsiai pilka */
+  --heading-color: #1e1b4b;   /* antraštės: tamsiai mėlyna */
+  --accent-color: #4f46e5;    /* pagrindinė spalva: indigo */
+  --accent-2: #7c3aed;        /* antra spalva: violetinė */
+  --nav-color: #1e1b4b;
+  --nav-hover-color: #4f46e5;
+}
+
+.light-background {
+  --background-color: #f5f7ff;
+}
+
+/* ---------- 2. Typography ---------- */
+
+/* a) šriftų šeima visai svetainei */
+body {
+  font-family: var(--default-font);
+  font-size: 17px;
+}
+
+/* b) antraštės h1–h6 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h1 { font-size: 2.75rem; font-weight: 800; }
+h2 { font-size: 2.1rem;  font-weight: 800; }
+h3 { font-size: 1.5rem;  font-weight: 700; }
+h4 { font-size: 1.2rem;  font-weight: 700; }
+h5 { font-size: 1.05rem; font-weight: 600; }
+h6 { font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.section-title h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.section-title p {
+  font-size: 1.1rem;
+  color: #64748b;
+}
+
+.hero h2 {
+  font-size: 3.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.about .content h2 {
+  font-size: 1.75rem;
+  color: var(--accent-color);
+}
+
+.resume .resume-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.resume .resume-item h4 {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-transform: none;
+  color: var(--heading-color);
+}
+
+/* c) pastraipos */
+p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--default-color);
+  margin-bottom: 1.1rem;
+}
+
+.about .content .fst-italic {
+  font-size: 1.2rem;
+  border-left: 4px solid var(--accent-color);
+  padding-left: 18px !important;
+  color: var(--heading-color);
+}
+
+/* ---------- 3. Komponentai ---------- */
+
+/* b) nuorodos */
+a {
+  color: var(--accent-color);
+  font-weight: 600;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+
+a:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:active {
+  color: #312e81;
+}
+
+/* ikonėlių nuorodoms pabraukimo nereikia */
+.navmenu a:hover,
+.social-links a:hover,
+.scroll-top:hover {
+  text-decoration: none;
+}
+
+/* a) mygtukai: formos mygtukai ir portfolio filtrai */
+.contact form button {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 34px;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.contact form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.45);
+  filter: brightness(1.08);
+}
+
+.contact form button:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 3px 8px rgba(79, 70, 229, 0.35);
+}
+
+.portfolio .portfolio-filters li {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  border: 2px solid var(--accent-color);
+  border-radius: 10px;
+  margin: 0 4px 8px;
+  color: var(--accent-color);
+  background: #ffffff;
+}
+
+.portfolio .portfolio-filters li:hover {
+  color: #ffffff;
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+.portfolio .portfolio-filters li:active {
+  transform: scale(0.95);
+}
+
+.portfolio .portfolio-filters li.filter-active {
+  color: #ffffff;
+  background: var(--accent-color);
+}
+
+/* ---------- 4. Išdėstymas: margin ir padding ---------- */
+
+/* a) tarpai skiltyse Apie, Patirtis, Atlikti darbai */
+#about,
+#resume,
+#portfolio {
+  padding: 90px 0;
+}
+
+#about .section-title,
+#resume .section-title,
+#portfolio .section-title {
+  padding-bottom: 40px;
+}
+
+.about .content ul li {
+  margin-bottom: 14px;
+}
+
+.resume .resume-item {
+  padding: 18px 22px 18px 26px;
+  margin: 0 0 18px 0;
+}
+
+.resume .resume-title {
+  margin: 10px 0 24px;
+}
+
+.portfolio .portfolio-item {
+  margin-bottom: 10px;
+}
+
+/* b) turinio blokai: kraštinės, užapvalinimai, šešėliai */
+.about .content {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 20px;
+  padding: 30px 34px;
+  box-shadow: 0 12px 30px rgba(30, 27, 75, 0.08);
+}
+
+.about img.img-fluid {
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(30, 27, 75, 0.12);
+}
+
+.resume .resume-item {
+  background: #ffffff;
+  border-left: 4px solid var(--accent-color);
+  border-radius: 0 16px 16px 0;
+  box-shadow: 0 6px 18px rgba(30, 27, 75, 0.07);
+}
+
+.resume .resume-item::before {
+  left: -10px;
+  top: 20px;
+  background: var(--accent-color);
+  border: 3px solid #ffffff;
+}
+
+.portfolio .portfolio-item {
+  border: 1px solid #e0e7ff;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(30, 27, 75, 0.08);
+}
+
+.portfolio .portfolio-item .portfolio-info {
+  border-radius: 12px;
+}
+
+.services .service-item {
+  border: 1px solid #e0e7ff;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(30, 27, 75, 0.08);
+}
+
+.contact .info-item {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(30, 27, 75, 0.06);
+}
+
+.contact .info-item + .info-item {
+  margin-top: 18px;
+}
+
+/* ---------- 5. Du pasirinkti komponentai ---------- */
+
+/* Komponentas 1: navigacijos juosta */
+.navmenu ul {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(30, 27, 75, 0.12);
+}
+
+.navmenu a,
+.navmenu a:focus {
+  border-radius: 14px;
+  background: #eef2ff;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.navmenu li:last-child a {
+  margin-bottom: 0;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus,
+.navmenu li:hover > a {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+  color: #ffffff;
+}
+
+/* Komponentas 2: mygtukas „į viršų" */
+.scroll-top {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-color));
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+}
+
+.scroll-top:hover {
+  background: var(--heading-color);
+}
+
+.scroll-top i {
+  font-size: 28px;
+  color: #ffffff;
+}
+
+/* ---------- 6. Kontrastas ---------- */
+/* Tekstas #334155 ant baltos: 10,4:1; antraštės #1e1b4b: 16:1;
+   baltas tekstas ant #4f46e5: 6,3:1 (WCAG AA reikalauja 4,5:1). */
+.portfolio .portfolio-item .portfolio-info {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+
+/* ---------- 9 LD papildoma: sąrašai ---------- */
+
+/* nenumeruotas sąrašas: savas žymeklis per ::before */
+.services ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.services ul > li {
+  position: relative;
+  padding: 6px 0 6px 34px;
+}
+
+.services ul > li::before {
+  content: "\2714";            /* ✔ */
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* įdėtinis sąrašas: kitoks žymeklis ir fonas */
+.services ul ul {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #eef2ff;
+  border-left: 3px dashed var(--accent-2);
+  border-radius: 0 10px 10px 0;
+}
+
+.services ul ul > li {
+  padding-left: 24px;
+  font-size: 0.95rem;
+}
+
+.services ul ul > li::before {
+  content: "\2192";            /* → */
+  width: auto;
+  height: auto;
+  top: 6px;
+  background: none;
+  color: var(--accent-2);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* numeruotas sąrašas: CSS skaitiklis (counter) */
+.services ol {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: zingsnis;
+}
+
+.services ol > li {
+  counter-increment: zingsnis;
+  position: relative;
+  padding: 8px 0 8px 48px;
+  margin-bottom: 6px;
+}
+
+.services ol > li::before {
+  content: counter(zingsnis, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+  color: #ffffff;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 36px;
+  text-align: center;
+}
+
+/* ---------- 9 LD papildoma: lentelė ---------- */
+.services table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #c7d2fe;
+}
+
+/* a) antraštinė eilutė */
+.services table thead th {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2)) !important;
+  color: #ffffff !important;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 0;
+}
+
+/* b) „zebra" + hover efektas */
+.services table tbody tr:nth-child(odd) td {
+  background: #ffffff;
+  --bs-table-bg-type: #ffffff;
+}
+
+.services table tbody tr:nth-child(even) td {
+  background: #eef2ff;
+  --bs-table-bg-type: #eef2ff;
+}
+
+.services table tbody tr:hover td {
+  background: #ddd6fe;
+  --bs-table-bg-type: #ddd6fe;
+}
+
+/* c) vienodi vidiniai tarpai ir lygiavimas centre */
+.services table th,
+.services table td {
+  padding: 14px 18px;
+  text-align: center;
+  vertical-align: middle;
+}
