@@ -29,7 +29,7 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- [LD9-1] Mano stiliai: po main.css, kad perrašytų šablono stilius -->
+  <!-- [LD9-1] Mano stiliai (9–12 LD): po main.css, kad perrašytų šablono stilius -->
   <link href="assets/css/custom.css" rel="stylesheet">
 
   <!-- =======================================================
@@ -521,7 +521,8 @@
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
+        <h2>Kontaktai</h2>
+        <p>Užpildykite formą ir įvertinkite mano svetainę</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade" data-aos-delay="100">
@@ -532,59 +533,99 @@
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
               <i class="bi bi-geo-alt flex-shrink-0"></i>
               <div>
-                <h3>Address</h3>
-                <p>A108 Adam Street, New York, NY 535022</p>
+                <h3>Miestas</h3>
+                <p>Vilnius, Lietuva</p>
               </div>
             </div><!-- End Info Item -->
 
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-telephone flex-shrink-0"></i>
+              <i class="bi bi-github flex-shrink-0"></i>
               <div>
-                <h3>Call Us</h3>
-                <p>+1 5589 55488 55</p>
+                <h3>GitHub</h3>
+                <p><a href="https://github.com/quotesz" target="_blank" rel="noopener">github.com/quotesz</a></p>
               </div>
             </div><!-- End Info Item -->
 
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-envelope flex-shrink-0"></i>
+              <i class="bi bi-clock flex-shrink-0"></i>
               <div>
-                <h3>Email Us</h3>
-                <p>info@example.com</p>
+                <h3>Atsakymo laikas</h3>
+                <p>Per 1–2 darbo dienas</p>
               </div>
             </div><!-- End Info Item -->
 
           </div>
 
+          <!-- 11 LD: kontaktų forma (logika – assets/js/custom.js) -->
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
+            <form id="contact-form" class="cv-form" novalidate>
+              <div class="row gy-3">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <label for="vardas" class="form-label">Vardas *</label>
+                  <input type="text" id="vardas" name="vardas" class="form-control" placeholder="Vardenis" required>
+                  <div class="cv-error" id="vardas-klaida"></div>
                 </div>
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                <div class="col-md-6">
+                  <label for="pavarde" class="form-label">Pavardė *</label>
+                  <input type="text" id="pavarde" name="pavarde" class="form-control" placeholder="Pavardenis" required>
+                  <div class="cv-error" id="pavarde-klaida"></div>
                 </div>
 
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                <div class="col-md-6">
+                  <label for="elPastas" class="form-label">El. paštas *</label>
+                  <input type="email" id="elPastas" name="elPastas" class="form-control" placeholder="vardenis@pastas.lt" required>
+                  <div class="cv-error" id="elPastas-klaida"></div>
                 </div>
 
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                <div class="col-md-6">
+                  <label for="telefonas" class="form-label">Telefono numeris *</label>
+                  <input type="tel" id="telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" maxlength="14" inputmode="numeric" required>
+                  <div class="cv-error" id="telefonas-klaida"></div>
                 </div>
 
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                <div class="col-12">
+                  <label for="adresas" class="form-label">Adresas *</label>
+                  <input type="text" id="adresas" name="adresas" class="form-control" placeholder="Gatvė, namo nr., miestas" required>
+                  <div class="cv-error" id="adresas-klaida"></div>
+                </div>
 
-                  <button type="submit">Send Message</button>
+                <div class="col-12">
+                  <h3 class="cv-form-subtitle">Įvertinkite nuo 1 iki 10</h3>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="vertinimas1" class="form-label">Kaip patinka svetainės dizainas?</label>
+                  <input type="range" id="vertinimas1" name="vertinimas1" class="form-range" min="1" max="10" step="1" value="5">
+                  <output for="vertinimas1" class="cv-range-value" id="vertinimas1-reiksme">5</output>
+                  <div class="cv-error" id="vertinimas1-klaida"></div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="vertinimas2" class="form-label">Ar lengva rasti informaciją?</label>
+                  <input type="range" id="vertinimas2" name="vertinimas2" class="form-range" min="1" max="10" step="1" value="5">
+                  <output for="vertinimas2" class="cv-range-value" id="vertinimas2-reiksme">5</output>
+                  <div class="cv-error" id="vertinimas2-klaida"></div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="vertinimas3" class="form-label">Ar rekomenduotumėte mane?</label>
+                  <input type="range" id="vertinimas3" name="vertinimas3" class="form-range" min="1" max="10" step="1" value="5">
+                  <output for="vertinimas3" class="cv-range-value" id="vertinimas3-reiksme">5</output>
+                  <div class="cv-error" id="vertinimas3-klaida"></div>
+                </div>
+
+                <div class="col-12 text-center cv-form-buttons">
+                  <button type="submit" id="siusti" disabled>Siųsti</button>
+                  <button type="button" id="isvalyti" class="cv-btn-clear">Išvalyti</button>
                 </div>
 
               </div>
             </form>
+
+            <!-- Čia JavaScript parodo formos duomenis ir vidurkį -->
+            <div id="formos-rezultatai" class="cv-results" hidden></div>
           </div><!-- End Contact Form -->
 
         </div>
@@ -641,6 +682,9 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- 11 LD: mano JavaScript (kontaktų forma) -->
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
